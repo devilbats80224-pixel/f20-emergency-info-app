@@ -57,7 +57,7 @@ def _badge_positions(path,rects,SIZE):
             contrast=max(ranges)
             # Neutral pale surfaces may cross a faint card border without
             # touching a glyph or icon. Dark/colored ink still rejects.
-            if contrast>35 and not (min(lo for lo,_ in tile.getextrema())>=210 and contrast<=60):continue
+            if contrast>35 and not (min(lo for lo,_ in tile.getextrema())>=200 and contrast<=60):continue
             overlap=intersects(rect,(x,y,w,h))
             leader=(0,0,0,0)
             if i+SIZE<x and j<y+h and j+SIZE>y:

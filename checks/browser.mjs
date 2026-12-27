@@ -125,6 +125,6 @@ try{
  await offlinePage.locator('#openSettingsBtn').waitFor({state:'visible'});
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
- await verifyGuideBrowser(browser,site,mobile,mobileOpts,14);
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,15);
  console.log('Actual isolated browser hosted and single-file synthetic regression PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
