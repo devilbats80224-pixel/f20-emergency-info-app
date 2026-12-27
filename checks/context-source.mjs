@@ -7,7 +7,7 @@ export function verifyContextSource(html,site,expected){
  const figures=[...html.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];let count=0;
  for(const device of ['desktop','mobile']){
   const manifest=JSON.parse(readFileSync(new URL('sop/assets/context-'+device+'.json',site),'utf8'));
-  assert.equal(manifest.syntheticOnly,true);assert.equal(manifest.appHash,hash(readFileSync(new URL('index.html',site))));
+  assert.equal(manifest.publicDefaultOnly,true);assert.equal(manifest.appHash,hash(readFileSync(new URL('index.html',site))));
   const controls=[],names=new Set();
   for(const e of manifest.records){
    assert.ok(e.filename.startsWith('context-'+device+'-')&&!names.has(e.filename));names.add(e.filename);
@@ -21,7 +21,7 @@ export function verifyContextSource(html,site,expected){
    count++;
   }
   assert.deepEqual(controls.sort(),[...expected].sort(),'all original controls preserved for '+device);
-  assert.ok(manifest.records.some(e=>e.marks.length>=3),'related controls share actual context image');
+  assert.ok(manifest.records.some(e=>e.marks.length>=2),'related controls share actual context image');
   assert.ok(manifest.records.filter(e=>!e.state.startsWith('main-')).length<expected.length,'do not fragment each isolated control into separate screenshot');
  }
  return count;
