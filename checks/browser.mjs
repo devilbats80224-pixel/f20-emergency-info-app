@@ -88,14 +88,14 @@ try{
  await appendix.capture('embed-check','內嵌檢查',second.getByRole('button',{name:'內嵌檢查',exact:true}));
  await second.getByRole('button',{name:'內嵌檢查',exact:true}).click();
  await page.locator('#saveSettingsBtn').click();
- await page.getByRole('button',{name:'合成網址分頁',exact:true}).click();
+ await page.getByRole('tab',{name:'合成網址分頁',exact:true}).click();
  await appendix.capture('open-new-tab','在新分頁開啟',page.locator('#openExternalBtn'));
  const popupPromise=page.waitForEvent('popup');await page.locator('#openExternalBtn').click();
  const popup=await popupPromise;await popup.waitForLoadState();assert.equal(popup.url(),base+'/legacy/');await popup.close();
- await page.getByRole('button',{name:'合成新分頁',exact:true}).click();
+ await page.getByRole('tab',{name:'合成新分頁',exact:true}).click();
  await page.locator('#openSettingsBtn').click();await page.locator('.tab-editor-item').nth(1).getByRole('button',{name:'刪除',exact:true}).click();
  await page.locator('#saveSettingsBtn').click();
- await page.getByRole('button',{name:'合成新分頁',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'合成網址分頁',exact:true}).count(),0);
+ await page.getByRole('tab',{name:'合成新分頁',exact:true}).waitFor();assert.equal(await page.getByRole('tab',{name:'合成網址分頁',exact:true}).count(),0);
  appendix.finish();
 
  assert.deepEqual(egress,[],'unexpected external request');
