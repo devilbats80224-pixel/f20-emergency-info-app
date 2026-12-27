@@ -1,5 +1,5 @@
 {
-  "syntheticOnly": true,
+  "publicDefaultOnly": true,
   "appHash": "d12987c78832911e36a62ba3c7c82b3b3527a0ce2a9ed924d1ac36802d7d50e4",
   "records": [
     {
@@ -9,7 +9,7 @@
       "height": 900,
       "marks": [
         {
-          "control": "合成分頁",
+          "control": "分頁 1",
           "rect": [
             13,
             64,
@@ -22,7 +22,13 @@
             130,
             39
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            16,
+            67,
+            1084,
+            106
+          ]
         },
         {
           "control": "設定",
@@ -38,10 +44,16 @@
             58,
             38
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ]
         }
       ],
-      "sha256": "84bc538c757089033c0ed5f83a8b5efa3d57e29f9faeaabe889fe2b9d94adf4b"
+      "sha256": "aa72b46ea2392f45a7ea12ddba247189369a85435bff161d288691352b8965fb"
     },
     {
       "filename": "context-desktop-main-settings-02.png",
@@ -53,171 +65,214 @@
           "control": "頁面標題輸入處",
           "rect": [
             32,
-            235,
+            132,
             792,
-            41
+            40
           ],
           "sourceRect": [
             35,
-            238.796875,
+            135,
             786,
             34
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         },
         {
           "control": "分頁名稱輸入處",
           "rect": [
             43,
-            368,
+            265,
             770,
-            41
+            40
           ],
           "sourceRect": [
             46,
-            371.796875,
+            268,
             764,
             34
           ],
-          "proof": "interactive-control"
-        },
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
+        }
+      ],
+      "sha256": "e3a006e03d0818ce563e4ca6ca768b10d2e05472221f4acc4734404455e17a50"
+    },
+    {
+      "filename": "context-desktop-main-source-03.png",
+      "state": "main-source",
+      "width": 1100,
+      "height": 900,
+      "marks": [
         {
           "control": "來源輸入處",
           "rect": [
             43,
-            410,
+            307,
             770,
-            41
+            40
           ],
           "sourceRect": [
             46,
-            413.796875,
+            310,
             764,
             34
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         },
         {
           "control": "上傳 HTML",
           "rect": [
             43,
-            538,
+            434,
             102,
             43
           ],
           "sourceRect": [
             46,
-            541.1875,
+            437.390625,
             96,
             36
           ],
-          "proof": "interactive-control"
-        },
-        {
-          "control": "匯出設定",
-          "rect": [
-            32,
-            645,
-            88,
-            43
-          ],
-          "sourceRect": [
-            35,
-            648.1875,
-            82,
-            36
-          ],
-          "proof": "interactive-control"
-        },
-        {
-          "control": "匯入設定",
-          "rect": [
-            122,
-            645,
-            88,
-            43
-          ],
-          "sourceRect": [
-            125,
-            648.1875,
-            82,
-            36
-          ],
-          "proof": "interactive-control"
-        },
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
+        }
+      ],
+      "sha256": "38fe1d59ec863c52b0f764cd82ab80e4177dff9fde1475ae6e16955fe66463a2"
+    },
+    {
+      "filename": "context-desktop-main-add-04.png",
+      "state": "main-add",
+      "width": 1100,
+      "height": 900,
+      "marks": [
         {
           "control": "新增分頁",
           "rect": [
             32,
-            695,
+            798,
             88,
             43
           ],
           "sourceRect": [
             35,
-            698.1875,
+            801.78125,
             82,
             36
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         },
         {
           "control": "儲存套用",
           "rect": [
             736,
-            695,
+            798,
             88,
             43
           ],
           "sourceRect": [
             739,
-            698.1875,
+            801.78125,
             82,
             36
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         }
       ],
-      "sha256": "363bca9ead5ac095c19ac6ff79ece88d5cfc8f086c0b0916288b56087b2e8360"
+      "sha256": "10fca11cd3b942456fabcccc280f19ead8c7a8d1d0781db23df02111368b9380"
     },
     {
-      "filename": "context-desktop-main-readback-03.png",
-      "state": "main-readback",
+      "filename": "context-desktop-main-backup-05.png",
+      "state": "main-backup",
       "width": 1100,
       "height": 900,
       "marks": [
         {
-          "control": "合成設定標題",
+          "control": "匯出設定",
           "rect": [
-            488,
-            12,
-            124,
-            42
+            32,
+            748,
+            88,
+            43
           ],
           "sourceRect": [
-            491.796875,
-            15.84375,
-            116.390625,
-            34.3125
+            35,
+            751.78125,
+            82,
+            36
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         },
         {
-          "control": "合成新分頁",
+          "control": "匯入設定",
           "rect": [
-            13,
-            65,
-            136,
-            45
+            122,
+            748,
+            88,
+            43
           ],
           "sourceRect": [
-            16,
-            68,
-            130,
-            39
+            125,
+            751.78125,
+            82,
+            36
           ],
-          "proof": "interactive-control"
-        },
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
+        }
+      ],
+      "sha256": "10fca11cd3b942456fabcccc280f19ead8c7a8d1d0781db23df02111368b9380"
+    },
+    {
+      "filename": "context-desktop-main-readback-06.png",
+      "state": "main-readback",
+      "width": 1100,
+      "height": 900,
+      "marks": [
         {
           "control": "本機設定已載入",
           "rect": [
@@ -232,13 +287,19 @@
             168,
             35.390625
           ],
-          "proof": "f20-persistent-readback"
+          "proof": "f20-persistent-readback",
+          "clipRect": [
+            0,
+            0,
+            1100,
+            900
+          ]
         }
       ],
-      "sha256": "d5fac5cf8e1ef8b2a834a50188ce72d0ee73038c37af1bb66a0bfe8a9aa441eb"
+      "sha256": "b383495db21ee91c715a21141997455083ec184d0fa67c705673414efb6d08f2"
     },
     {
-      "filename": "context-desktop-tab-edit-04.png",
+      "filename": "context-desktop-tab-edit-07.png",
       "state": "tab-edit",
       "width": 1100,
       "height": 900,
@@ -247,71 +308,82 @@
           "control": "刪除",
           "rect": [
             753,
-            324,
+            221,
             60,
-            43
+            42
           ],
           "sourceRect": [
             756,
-            327.796875,
+            224,
             54,
             36
           ],
-          "proof": "interactive-control"
-        },
-        {
-          "control": "清除上傳",
-          "rect": [
-            147,
-            538,
-            88,
-            43
-          ],
-          "sourceRect": [
-            150,
-            541.1875,
-            82,
-            36
-          ],
-          "proof": "interactive-control"
-        },
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
+        }
+      ],
+      "sha256": "9f6e0f4e08e08ca65a3b6b8daac52789aff2cb0b6e25edbf249ad280404dc1f8"
+    },
+    {
+      "filename": "context-desktop-tab-edit-08.png",
+      "state": "tab-edit",
+      "width": 1100,
+      "height": 900,
+      "marks": [
         {
           "control": "取消",
           "rect": [
             674,
-            695,
+            798,
             60,
             43
           ],
           "sourceRect": [
             677,
-            698.1875,
+            801.78125,
             54,
             36
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         },
         {
           "control": "還原預設",
           "rect": [
             212,
-            645,
+            748,
             88,
             43
           ],
           "sourceRect": [
             215,
-            648.1875,
+            751.78125,
             82,
             36
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         }
       ],
-      "sha256": "d551d675671167becaf2f0fd3ed12f16705a9123cf520e8532d8f1ab3449a1d1"
+      "sha256": "93cc17e04447179ea5f5ea5066f1f2ac8e96c084f42c3e343e47965bee9bc140"
     },
     {
-      "filename": "context-desktop-embed-check-05.png",
+      "filename": "context-desktop-embed-check-09.png",
       "state": "embed-check",
       "width": 1100,
       "height": 900,
@@ -320,53 +392,26 @@
           "control": "內嵌檢查",
           "rect": [
             43,
-            628,
+            277,
             88,
-            43
+            42
           ],
           "sourceRect": [
             46,
-            631.390625,
+            280,
             82,
             36
           ],
-          "proof": "interactive-control"
+          "proof": "interactive-control",
+          "clipRect": [
+            19,
+            46,
+            837,
+            854
+          ]
         }
       ],
-      "sha256": "a5ffdbda223687770a19c204a4d4ed8baddbf3abbf237c795c2b3b50bee55c1a"
-    },
-    {
-      "filename": "context-desktop-open-new-tab-06.png",
-      "state": "open-new-tab",
-      "width": 1100,
-      "height": 900,
-      "marks": [
-        {
-          "control": "在新分頁開啟",
-          "rect": [
-            959,
-            124,
-            106,
-            39
-          ],
-          "sourceRect": [
-            962,
-            127,
-            100,
-            33
-          ],
-          "proof": "interactive-control"
-        }
-      ],
-      "sha256": "d86afc68b3844ea59a1660a876e4fa3cdd7a80be93484388d7541f99572e68c1"
-    }
-  ],
-  "captureArtifacts": [
-    {
-      "run": 52124995830,
-      "artifact": 17982208135,
-      "sha256": "306aa1de21af971e8ad83a70eeeec2a525631905401eb246428f2a3515c20861",
-      "states": "all"
+      "sha256": "93cc17e04447179ea5f5ea5066f1f2ac8e96c084f42c3e343e47965bee9bc140"
     }
   ]
 }
