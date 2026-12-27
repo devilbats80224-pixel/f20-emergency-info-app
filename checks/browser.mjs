@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { verifyGuideBrowser } from './guide-browser.mjs';
+import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -20,12 +22,16 @@ const base='http://127.0.0.1:'+server.address().port;
 let browser;
 const egress=[];
 const capture=process.env.SOP_CAPTURE_DIR;
-const mobile=process.env.SOP_MOBILE==='1';
-const mobileOpts=mobile?{...devices['iPhone 13']}:{ };
+const android=process.env.SOP_ANDROID==='1';
+const ios=process.env.SOP_MOBILE==='1';
+assert.ok(!(android&&ios));
+const mobile=android||ios;
+const device=android?'android':ios?'ios':'desktop';
+const mobileOpts=android?{...devices['Pixel 7']}:ios?{...devices['iPhone 13']}:{ };
 async function image(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,(mobile?'mobile-':'')+name),scale:mobile?'css':'device'});}}
 try{
- browser=await (mobile?webkit:chromium).launch({headless:true});
- console.log('Browser device',mobile?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
+ browser=await (ios?webkit:chromium).launch({headless:true});
+ console.log('Browser device',android?'Android Pixel 7 emulated Chromium':ios?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
  const context=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:1100,height:900}}),acceptDownloads:true});
  await context.route('**/*',async route=>{
  const url=route.request().url();
@@ -61,17 +67,19 @@ try{
  assert.match(d.suggestedFilename(),/\.json$/);
  assert.deepEqual(egress,[],'unexpected external request');
  assert.deepEqual(browserErrors,[],'uncaught UI script error');
+ if(mobile)await verifyResponsiveApp(page,'f20',device);
  await context.close();
- const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:!mobile});
+ const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:900,height:780}}),offline:!ios});
  // WebKit 26 headless cannot navigate a local file while Playwright offline emulation is enabled.
  // Keep ALL network schemes denied from the start; then emulate offline after actual local-file load.
  const offlineEgress=[];
- if(mobile)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
+ if(ios)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
  const offlinePage=await offline.newPage();
  await offlinePage.goto(pathToFileURL(resolve(site,'index.single.html')).href);
- if(mobile)await offline.setOffline(true);
+ if(ios)await offline.setOffline(true);
  await offlinePage.locator('#openSettingsBtn').waitFor({state:'visible'});
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,17);
  console.log('Actual isolated browser hosted and single-file synthetic regression PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
