@@ -51,6 +51,11 @@ try{
  await image(page,'01-synthetic-tab.png');
  await page.locator('#openSettingsBtn').click();
  await page.locator('#settingsModal').waitFor({state:'visible'});
+ // The persistent status must remain available outside settings, but never
+ // paint over the foreground modal/action controls.
+ const statusPolicy=await page.evaluate(()=>{const status=document.getElementById('saveStatus'),modal=document.getElementById('settingsModal');return {statusVisible:getComputedStyle(status).display!=='none'&&getComputedStyle(status).visibility!=='hidden',statusUnderModal:Number(getComputedStyle(status).zIndex)<Number(getComputedStyle(modal).zIndex)};});
+ assert.deepEqual(statusPolicy,{statusVisible:true,statusUnderModal:true},'persistent status must not cover foreground settings controls');
+
  await image(page,'02-settings.png');
  if(mobile){await page.locator('#saveSettingsBtn').scrollIntoViewIfNeeded();await image(page,'02b-settings-actions.png');}
  await page.locator('#importSettingsInput').setInputFiles({name:'synthetic-settings.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'f20_emergency_hub_config',config:{...legacy,title:'合成設定',tabs:[{...legacy.tabs[0],name:'合成新分頁'}]}}))});
