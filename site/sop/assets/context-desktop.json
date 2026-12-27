@@ -1,0 +1,87 @@
+{
+  "syntheticOnly": true,
+  "appHash": "454f6a02c2c800fcf25c8aaddce495dc643a5951fb5c28f0f2fb18fda668e2a1",
+  "records": [
+    {
+      "filename": "context-desktop-tab-edit-01.png",
+      "state": "tab-edit",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "刪除",
+          "rect": [
+            753,
+            324,
+            60,
+            43
+          ]
+        },
+        {
+          "control": "清除上傳",
+          "rect": [
+            147,
+            538,
+            88,
+            43
+          ]
+        },
+        {
+          "control": "取消",
+          "rect": [
+            674,
+            695,
+            60,
+            43
+          ]
+        },
+        {
+          "control": "還原預設",
+          "rect": [
+            212,
+            645,
+            88,
+            43
+          ]
+        }
+      ],
+      "sha256": "f83e3018e2101bcff14f3bdd200bae6c8b108d0c9a47e95aa2441274f4c5966e"
+    },
+    {
+      "filename": "context-desktop-embed-check-02.png",
+      "state": "embed-check",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "內嵌檢查",
+          "rect": [
+            43,
+            628,
+            88,
+            43
+          ]
+        }
+      ],
+      "sha256": "d1f3ef913d8d976694558a40c55c6b60fa1b3003df13467919428dd144032037"
+    },
+    {
+      "filename": "context-desktop-open-new-tab-03.png",
+      "state": "open-new-tab",
+      "width": 1100,
+      "height": 900,
+      "marks": [
+        {
+          "control": "在新分頁開啟",
+          "rect": [
+            959,
+            124,
+            106,
+            39
+          ]
+        }
+      ],
+      "sha256": "3afeaea4d9bcb8422235d985ecb168b2a8f69716b6ce2c1022715f05f0f6e2cb"
+    }
+  ]
+}

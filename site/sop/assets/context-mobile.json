@@ -1,0 +1,96 @@
+{
+  "syntheticOnly": true,
+  "appHash": "454f6a02c2c800fcf25c8aaddce495dc643a5951fb5c28f0f2fb18fda668e2a1",
+  "records": [
+    {
+      "filename": "context-mobile-tab-edit-01.png",
+      "state": "tab-edit",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "刪除",
+          "rect": [
+            296,
+            201,
+            59,
+            40
+          ]
+        },
+        {
+          "control": "清除上傳",
+          "rect": [
+            138,
+            410,
+            87,
+            40
+          ]
+        },
+        {
+          "control": "還原預設",
+          "rect": [
+            199,
+            593,
+            87,
+            40
+          ]
+        }
+      ],
+      "sha256": "a5404976e7504b69f9410d84f83fa49e553cbba5cee80a3c7e5acf12f942847a"
+    },
+    {
+      "filename": "context-mobile-tab-edit-02.png",
+      "state": "tab-edit",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "取消",
+          "rect": [
+            219,
+            578,
+            60,
+            40
+          ]
+        }
+      ],
+      "sha256": "1669ae04694fb48fa1cb3427e648c4aef0fe5243711fb3769bc221223d43c392"
+    },
+    {
+      "filename": "context-mobile-embed-check-03.png",
+      "state": "embed-check",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "內嵌檢查",
+          "rect": [
+            35,
+            563,
+            86,
+            40
+          ]
+        }
+      ],
+      "sha256": "a00d31eea886d1e10ff110134ad179a793319adcecf72d705bf92c0521cf8282"
+    },
+    {
+      "filename": "context-mobile-open-new-tab-04.png",
+      "state": "open-new-tab",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "在新分頁開啟",
+          "rect": [
+            258,
+            119,
+            103,
+            36
+          ]
+        }
+      ],
+      "sha256": "fd4d9ee1880692305c4d7321772a10707eed78b56e399756943b1b5963035f65"
+    }
+  ]
+}

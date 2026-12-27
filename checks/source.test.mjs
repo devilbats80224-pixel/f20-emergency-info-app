@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {verifyAppendixSource} from './appendix-source.mjs';
+import {verifyContextSource} from './context-source.mjs';
 import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
@@ -43,7 +43,7 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
  const sop=read('sop/index.html');
  const names={"mobile-01-synthetic-tab.png": "672856e67990565e22140631c52dac4aba606a7087505b5f4d5256d279c4e093", "mobile-02-settings.png": "f9402b79287692d175957527f6d2ce8b7b2ecd7ce35b71534b23a510cebb8068", "mobile-02b-settings-actions.png": "c661649302764086a5aa3c3c47273a6514cc40536c5e4be4a940505c8a73a2ce", "mobile-03-saved-readback.png": "d9aeed96fa24a37588adc2ebf6537ea17bc4d29f47d5215be88cbd341e58038b"};
  const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,6);
+ assert.equal(steps.length,5);
  for(const [,step] of steps){
   assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
   for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
@@ -55,15 +55,15 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(sop.includes('src="assets/'+name+'"'));
  }
- assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,19);
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,14);
 });
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,6,29).boxes>=29);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,6,29));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,6,29));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,6,29));
+ assert.ok(verifyGuideSource(sop,root,5,14).boxes>=29);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,5,14));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,5,14));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,5,14));
 });
 
-test('exact paired appendix captures, all named configuration controls',()=>{assert.equal(verifyAppendixSource(read('sop/index.html'),root,['刪除','清除上傳','取消','還原預設','內嵌檢查','在新分頁開啟']),12);});
+test('exact paired appendix captures, all named configuration controls',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,['刪除','清除上傳','取消','還原預設','內嵌檢查','在新分頁開啟']),7);});
