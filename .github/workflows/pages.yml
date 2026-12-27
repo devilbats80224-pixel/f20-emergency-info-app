@@ -32,6 +32,8 @@ jobs:
       - name: Install exact Chromium
         run: npx playwright install --with-deps chromium
       - name: Actual hosted and single-file browser regression
+        env:
+          SOP_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'synthetic-sop-capture') && format('{0}/synthetic-sop', runner.temp) || '' }}
         run: |
           set -o pipefail
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/browser.log" || {
@@ -40,6 +42,14 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Upload opt-in synthetic SOP captures
+        if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'synthetic-sop-capture')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-sop-captures
+          path: ${{ runner.temp }}/synthetic-sop/*.png
+          if-no-files-found: error
+          retention-days: 1
   deploy:
     name: Publish verified Pages artifact
     needs: validate
