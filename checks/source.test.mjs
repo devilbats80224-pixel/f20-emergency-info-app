@@ -36,3 +36,22 @@ test('illustrated SOP holds three exact actual synthetic browser figures',()=>{
   assert.ok(read('sop/index.html').includes('src="assets/'+name+'"'));
  }
 });
+
+test('paired illustrated SOP has exact actual mobile and desktop figures with red boxes for every step',()=>{
+ const sop=read('sop/index.html');
+ const names={"mobile-01-synthetic-tab.png": "672856e67990565e22140631c52dac4aba606a7087505b5f4d5256d279c4e093", "mobile-02-settings.png": "f9402b79287692d175957527f6d2ce8b7b2ecd7ce35b71534b23a510cebb8068", "mobile-02b-settings-actions.png": "c661649302764086a5aa3c3c47273a6514cc40536c5e4be4a940505c8a73a2ce", "mobile-03-saved-readback.png": "d9aeed96fa24a37588adc2ebf6537ea17bc4d29f47d5215be88cbd341e58038b"};
+ const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
+ assert.equal(steps.length,3);
+ for(const [,step] of steps){
+  assert.match(step,/桌面版 · Chromium/);assert.match(step,/手機版 · iPhone 13 \/ WebKit/);
+  for(const [,figure] of step.matchAll(/<figure class="shot-panel">([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
+ }
+ for(const [name,sha] of Object.entries(names)){
+  const bytes=readFileSync(new URL('sop/assets/'+name,root));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+  assert.equal(sop.split('src="assets/'+name+'"').length,2);
+ }
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,7);
+});
