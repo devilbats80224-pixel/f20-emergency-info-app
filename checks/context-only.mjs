@@ -63,7 +63,8 @@ try{
  await page.reload();
  await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();
  assert.equal(await page.locator('#appTitle').innerText(),'合成設定');
- await appendix.group('main-readback',[['合成設定標題',page.locator('#appTitle')],['合成新分頁',page.getByRole('tab',{name:'合成新分頁',exact:true})],['本機設定已載入',page.locator('#saveStatus')]]);
+ await page.locator('#saveStatus').getByText(/本機設定已載入/).waitFor();
+ await appendix.group('main-readback',[['合成設定標題',page.locator('#appTitle')],['合成新分頁',page.getByRole('tab',{name:'合成新分頁',exact:true})],['本機設定已載入',page.locator('#saveStatus'),'f20-persistent-readback']]);
  await image(page,'03-saved-readback.png');
  await page.locator('#openSettingsBtn').click();
  const downloaded=page.waitForEvent('download');await page.locator('#exportSettingsBtn').click();const d=await downloaded;

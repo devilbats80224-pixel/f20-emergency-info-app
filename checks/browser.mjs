@@ -55,6 +55,11 @@ try{
  // paint over the foreground modal/action controls.
  const statusPolicy=await page.evaluate(()=>{const status=document.getElementById('saveStatus'),modal=document.getElementById('settingsModal');return {statusVisible:getComputedStyle(status).display!=='none'&&getComputedStyle(status).visibility!=='hidden',statusUnderModal:Number(getComputedStyle(status).zIndex)<Number(getComputedStyle(modal).zIndex)};});
  assert.deepEqual(statusPolicy,{statusVisible:true,statusUnderModal:true},'persistent status must not cover foreground settings controls');
+ for(const id of ['saveSettingsBtn','cancelSettingsBtn','addTabBtn']){
+  const target=page.locator('#'+id);await target.scrollIntoViewIfNeeded();
+  assert.equal(await target.evaluate(e=>{const b=e.getBoundingClientRect(),hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return !!hit&&(hit===e||e.contains(hit));}),true,'actual foreground hit '+id);
+ }
+
 
  await image(page,'02-settings.png');
  if(mobile){await page.locator('#saveSettingsBtn').scrollIntoViewIfNeeded();await image(page,'02b-settings-actions.png');}
@@ -67,6 +72,8 @@ try{
  await page.reload();
  await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();
  assert.equal(await page.locator('#appTitle').innerText(),'合成設定');
+ await page.locator('#saveStatus').getByText(/本機設定已載入/).waitFor();
+ assert.equal(await page.locator('#saveStatus').isVisible(),true,'persistent readback outside modal');
  await image(page,'03-saved-readback.png');
  await page.locator('#openSettingsBtn').click();
  const downloaded=page.waitForEvent('download');await page.locator('#exportSettingsBtn').click();const d=await downloaded;

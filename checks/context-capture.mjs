@@ -13,9 +13,9 @@ export function contextualCapture(page,site,device){
    const [first,locator]=pending[0];await locator.waitFor({state:'visible'});await locator.scrollIntoViewIfNeeded();
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const marks=[];
-   for(const [control,target] of [...pending]){
+   for(const [control,target,kind] of [...pending]){
     assert.equal(await target.count(),1);
-    const rect=await target.evaluate(e=>{
+    const rect=await target.evaluate((e,kind)=>{
      let r=e.getBoundingClientRect();const vw=innerWidth,vh=innerHeight;
      // Full actionable DOM control, never an arbitrary text/left crop.
      // If the complete rect is outside the actual viewport, scroll or hold.
@@ -23,9 +23,15 @@ export function contextualCapture(page,site,device){
      const l=Math.max(0,Math.floor(r.left-3)),t=Math.max(0,Math.floor(r.top-3)),rr=Math.min(vw,Math.ceil(r.right+3)),b=Math.min(vh,Math.ceil(r.bottom+3));
      if(l<0||t<0||rr>vw||b>vh||rr-l<7||b-t<7)return null;
      const cx=(l+rr)/2,cy=(t+b)/2,hit=document.elementFromPoint(cx,cy);
-     if(!hit||!(e.contains(hit)||hit.contains(e)))return null;
-     return {rect:[l,t,rr-l,b-t],sourceRect:[r.left,r.top,r.right-r.left,r.bottom-r.top]};
-    });
+     if(kind==='f20-persistent-readback'){
+      // Pure readback, not an interactive control: the actual persistent
+      // source is intentionally pointer-events:none. Keep the exact role,
+      // live status, text, normal foreground, and source geometry required.
+      const css=getComputedStyle(e),modal=document.getElementById('settingsModal');
+      if(e.id!=='saveStatus'||e.getAttribute('role')!=='status'||e.getAttribute('aria-live')!=='polite'||!e.classList.contains('is-ok')||!/^本機設定已載入：\d{2}:\d{2}:\d{2}$/.test(e.textContent.trim())||css.visibility!=='visible'||css.display==='none'||Number(css.opacity)===0||css.pointerEvents!=='none'||!modal||getComputedStyle(modal).display!=='none')return null;
+     }else if(kind!==undefined||!hit||!(e.contains(hit)||hit.contains(e)))return null;
+     return {rect:[l,t,rr-l,b-t],sourceRect:[r.left,r.top,r.right-r.left,r.bottom-r.top],proof:kind||"interactive-control"};
+    },kind);
     if(rect){marks.push({control,...rect});pending.splice(pending.findIndex(v=>v[0]===control),1);}
    }
    assert.ok(marks.some(v=>v.control===first),'actual visible source control '+first);
