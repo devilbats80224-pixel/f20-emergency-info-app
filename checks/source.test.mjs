@@ -58,3 +58,12 @@ test('original image crop and exact named control rectangles; reject old broad/n
 });
 
 test('exact paired appendix captures, all named configuration controls',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,['刪除','取消','還原預設','內嵌檢查']),18);});
+
+test('source choice and conditional controls explain the actual configuration path',()=>{
+ const sop=read('sop/index.html');
+ assert.match(sop,/已核准的本機 \.html／\.htm 檔案，按「上傳 HTML」選檔並確認檔名/);
+ assert.match(sop,/已有核准網址或 iframe 代碼，填入下圖的「來源」輸入處/);
+ assert.match(sop,/上傳 HTML 會清空原來源欄/);
+ assert.match(sop,/已上傳 HTML 後才會在該分頁的「上傳 HTML」旁出現「清除上傳」/);
+ assert.match(sop,/按下圖紅框「內嵌檢查」，閱讀按鈕下方/);
+});
