@@ -2,7 +2,7 @@
 
 來源：原 LYWU 入口主線 705866f6d8a887d301d3ecd13ff5c8558a97aa25 的 f20-emergency-info-app/index.single.html（入口實際使用版，含 IndexedDB 上傳內容）。兩個獨立入口使用同一份自含 HTML，保存舊有同來源 LocalStorage/IndexedDB、匯入匯出及自訂分頁。預設不包含實際資料或來源；使用者自行配置的內容留在自己的瀏覽器。新單檔下載可離線開啟，但外部網頁仍需其本身的網路。只提供介面操作，不是現場應變指引。
 
-預定部署：GitHub Pages，需同版 CI 綠燈與實際驗收。舊入口保留。SOP 位於 site/sop/，圖示為實際合成介面測試之三張截圖，驗證來源：GitHub Actions run 52090183232、head f8abb3eb2322c079b2f821c497a01931f12d56f7、artifact 17968263032（ZIP SHA256 dd61ddef747e50a282b557520663c0b95d1d2ecad3c494e6186034fc9fc50f4c）。僅公開合成圖片；無實際作業資料。
+預定部署：GitHub Pages，需同版 CI 綠燈與實際驗收。舊入口保留。SOP 位於 site/sop/，現行圖示採用真正公開預設與實際設定匯出／匯入；下列早期合成測試紀錄僅為歷史回歸。早期驗證來源：GitHub Actions run 52090183232、head f8abb3eb2322c079b2f821c497a01931f12d56f7、artifact 17968263032（ZIP SHA256 dd61ddef747e50a282b557520663c0b95d1d2ecad3c494e6186034fc9fc50f4c）。僅公開合成圖片；無實際作業資料。
 
 手機實測：GitHub Actions run 52096276579、head 40d06dc7c1b45128f3559451f36eb69ad868a299、macOS Intel / iPhone 13 WebKit、artifact 17969934372（ZIP SHA256 13fcbdf9baf382b9c01848c72d47c8726f3bdf2ef9fe38712c6d26088208316f），四張實際合成截圖；既有三張桌面實測原圖保留，各步以紅框標註。
 
