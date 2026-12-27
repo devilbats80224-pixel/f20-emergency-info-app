@@ -6,6 +6,7 @@ permissions:
   contents: read
 jobs:
   desktop:
+    if: ${{ github.ref_name != 'sop/full-control-visual-annotation' || !contains(github.event.head_commit.message, '[mobile-only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
