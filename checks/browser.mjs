@@ -69,10 +69,31 @@ try{
  await page.locator('#saveSettingsBtn').click();
  await page.waitForFunction(()=>document.getElementById('appTitle').textContent==='合成設定');
  await page.locator('#saveStatus').getByText(/已儲存/).waitFor();
+ // Diagnose the actual reload boundary separately from iframe rendering.
+ // Only emit fixed synthetic booleans, not saved source contents.
+ const persistenceWitness=()=>page.evaluate(async ({expected,tabId})=>{
+  const state=JSON.parse(localStorage.getItem('f20_emergency_hub_config_v1')||'null');
+  const iframe=document.querySelector('#viewerFrame');
+  const stored=await new Promise(resolve=>{
+   const request=indexedDB.open('f20_emergency_hub_uploads');
+   request.onerror=()=>resolve(false);request.onblocked=()=>resolve(false);
+   request.onupgradeneeded=()=>{request.transaction.abort();resolve(false);};
+   request.onsuccess=()=>{const db=request.result;try{const tx=db.transaction('uploaded_html_by_tab','readonly'),get=tx.objectStore('uploaded_html_by_tab').get(tabId);get.onerror=()=>resolve(false);get.onsuccess=()=>resolve(get.result?.uploadedHtml===expected);tx.oncomplete=()=>db.close();tx.onabort=()=>db.close();}catch{db.close();resolve(false);}};
+  });
+  return {meta:!!(state?.title==='合成設定'&&state?.activeTabId===tabId&&state?.tabs?.some(t=>t.id===tabId&&t.name==='合成新分頁')),stored,srcdoc:iframe?.getAttribute('srcdoc')===expected,loaded:/本機設定已載入/.test(document.getElementById('saveStatus')?.textContent||''),visibleText:!!iframe?.contentDocument?.body?.textContent?.includes('合成介面測試'),iframeBlank:iframe?.getAttribute('src')==='about:blank'};
+ },{expected:legacy.tabs[0].uploadedHtml,tabId:legacy.activeTabId});
+ // Keep original save -> immediate reload -> same visible-frame assertion.
+ // Additional observation happens only afterward, never delays the reload.
  await page.reload();
- await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();
+ try{await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();}
+ catch(error){
+  const witness=await Promise.race([persistenceWitness().catch(()=>({diagnosticHeld:true})),new Promise(resolve=>setTimeout(()=>resolve({diagnosticTimeout:true}),3000))]);
+  console.log('Actual reload witness',JSON.stringify(witness));throw error;
+ }
  assert.equal(await page.locator('#appTitle').innerText(),'合成設定');
  await page.locator('#saveStatus').getByText(/本機設定已載入/).waitFor();
+ const afterReload=await Promise.race([persistenceWitness(),new Promise(resolve=>setTimeout(()=>resolve({diagnosticTimeout:true}),3000))]);
+ assert.deepEqual([afterReload.meta,afterReload.stored,afterReload.srcdoc,afterReload.loaded,afterReload.visibleText],[true,true,true,true,true],'exact post-reload metadata, IndexedDB and iframe source admission');
  assert.equal(await page.locator('#saveStatus').isVisible(),true,'persistent readback outside modal');
  await image(page,'03-saved-readback.png');
  await page.locator('#openSettingsBtn').click();
