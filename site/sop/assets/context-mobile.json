@@ -1,9 +1,399 @@
 {
   "syntheticOnly": true,
-  "appHash": "454f6a02c2c800fcf25c8aaddce495dc643a5951fb5c28f0f2fb18fda668e2a1",
+  "appHash": "d12987c78832911e36a62ba3c7c82b3b3527a0ce2a9ed924d1ac36802d7d50e4",
   "records": [
     {
-      "filename": "context-mobile-tab-edit-01.png",
+      "filename": "context-mobile-main-start-01.png",
+      "state": "main-start",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "合成分頁",
+          "rect": [
+            7,
+            62,
+            136,
+            42
+          ],
+          "sourceRect": [
+            10,
+            65,
+            130,
+            36
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            10,
+            65,
+            380,
+            101
+          ]
+        },
+        {
+          "control": "設定",
+          "rect": [
+            314,
+            9,
+            63,
+            41
+          ],
+          "sourceRect": [
+            317.15625,
+            12,
+            56.84375,
+            35
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        }
+      ],
+      "sha256": "f3444c8f8ead2cf00ee9190f26a05b404eec83845146b44f9b049938e992aae1"
+    },
+    {
+      "filename": "context-mobile-main-settings-02.png",
+      "state": "main-settings",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "頁面標題",
+          "rect": [
+            24,
+            119,
+            342,
+            42
+          ],
+          "sourceRect": [
+            27,
+            122.203125,
+            336,
+            35
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        },
+        {
+          "control": "分頁名稱",
+          "rect": [
+            35,
+            250,
+            320,
+            42
+          ],
+          "sourceRect": [
+            38,
+            253.203125,
+            314,
+            35
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        },
+        {
+          "control": "來源",
+          "rect": [
+            35,
+            293,
+            320,
+            42
+          ],
+          "sourceRect": [
+            38,
+            296.203125,
+            314,
+            35
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        },
+        {
+          "control": "上傳 HTML",
+          "rect": [
+            35,
+            418,
+            102,
+            40
+          ],
+          "sourceRect": [
+            38,
+            421.203125,
+            95.484375,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        }
+      ],
+      "sha256": "e070f900feefba48f728952a797e9f97348785bac35d63a3c31d3109986830a5"
+    },
+    {
+      "filename": "context-mobile-main-settings-03.png",
+      "state": "main-settings",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "匯出設定",
+          "rect": [
+            24,
+            593,
+            86,
+            40
+          ],
+          "sourceRect": [
+            27,
+            596.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        },
+        {
+          "control": "匯入設定",
+          "rect": [
+            111,
+            593,
+            87,
+            40
+          ],
+          "sourceRect": [
+            114.6875,
+            596.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        }
+      ],
+      "sha256": "d9b9c3f8891d80064e3aa056604c86115d1568bdc7ed0d56edd54cb9f0ba7cd1"
+    },
+    {
+      "filename": "context-mobile-main-settings-04.png",
+      "state": "main-settings",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "新增分頁",
+          "rect": [
+            24,
+            578,
+            86,
+            40
+          ],
+          "sourceRect": [
+            27,
+            581.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        },
+        {
+          "control": "儲存套用",
+          "rect": [
+            280,
+            578,
+            86,
+            40
+          ],
+          "sourceRect": [
+            283.3125,
+            581.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
+          ]
+        }
+      ],
+      "sha256": "2981111d70c0312ee6a81a98489358ce4851aa6d2792b83fe647e8696e118610"
+    },
+    {
+      "filename": "context-mobile-main-readback-06.png",
+      "state": "main-readback",
+      "width": 390,
+      "height": 664,
+      "marks": [
+        {
+          "control": "合成設定標題",
+          "rect": [
+            150,
+            14,
+            90,
+            31
+          ],
+          "sourceRect": [
+            153.234375,
+            17.5,
+            83.53125,
+            24
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        },
+        {
+          "control": "合成新分頁",
+          "rect": [
+            7,
+            62,
+            136,
+            42
+          ],
+          "sourceRect": [
+            10,
+            65,
+            130,
+            36
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            10,
+            65,
+            380,
+            101
+          ]
+        },
+        {
+          "control": "本機設定已載入",
+          "rect": [
+            209,
+            616,
+            174,
+            41
+          ],
+          "sourceRect": [
+            212,
+            619,
+            168,
+            35
+          ],
+          "proof": "f20-persistent-readback",
+          "clipRect": [
+            0,
+            0,
+            390,
+            664
+          ]
+        }
+      ],
+      "sha256": "6f25ef6e6611c0fcc2dbd7e87d7f3afe574e7a108d0b4d5276083610ba0e0e61",
+      "coframeEvidence": {
+        "sourceCaptureFilename": "context-mobile-main-readback-05.png",
+        "sourceCaptureSha256": "a7205c5a390325957ff5f0ef21c1cf720228ad39598dfed006566517dff7056f",
+        "actualBackgroundFilename": "context-mobile-main-readback-06.png",
+        "actualBackgroundSha256": "6f25ef6e6611c0fcc2dbd7e87d7f3afe574e7a108d0b4d5276083610ba0e0e61",
+        "actualOnlyDifferenceBounds": [
+          10,
+          65,
+          140,
+          92
+        ],
+        "unchangedRegions": [
+          {
+            "control": "合成設定標題",
+            "rect": [
+              150,
+              14,
+              90,
+              31
+            ],
+            "identicalRgbSha256": "373385f6f94a0037b498aa5451b6106e80770b3d40fe0c2a5d3627d8113fe9ac",
+            "sourceRect": [
+              153.234375,
+              17.5,
+              83.53125,
+              24
+            ],
+            "sourceClipRect": [
+              0,
+              0,
+              390,
+              664
+            ]
+          },
+          {
+            "control": "本機設定已載入",
+            "rect": [
+              209,
+              616,
+              174,
+              41
+            ],
+            "identicalRgbSha256": "7d8227a156439340f9069b0d9aba785e202e3243f26f5400f332713fe8c1d89f",
+            "sourceRect": [
+              212,
+              619,
+              168,
+              35
+            ],
+            "sourceClipRect": [
+              0,
+              0,
+              390,
+              664
+            ]
+          }
+        ],
+        "backgroundUnmodified": true
+      }
+    },
+    {
+      "filename": "context-mobile-tab-edit-07.png",
       "state": "tab-edit",
       "width": 390,
       "height": 664,
@@ -15,6 +405,19 @@
             201,
             59,
             40
+          ],
+          "sourceRect": [
+            299.15625,
+            204.203125,
+            52.84375,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
           ]
         },
         {
@@ -24,6 +427,19 @@
             410,
             87,
             40
+          ],
+          "sourceRect": [
+            141.484375,
+            413.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
           ]
         },
         {
@@ -33,13 +449,26 @@
             593,
             87,
             40
+          ],
+          "sourceRect": [
+            202.375,
+            596.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
           ]
         }
       ],
-      "sha256": "a5404976e7504b69f9410d84f83fa49e553cbba5cee80a3c7e5acf12f942847a"
+      "sha256": "50d3e801690f4e4dfa12e4dfc8ffd4916d4b67929d471e2af83b8397a37910d4"
     },
     {
-      "filename": "context-mobile-tab-edit-02.png",
+      "filename": "context-mobile-tab-edit-08.png",
       "state": "tab-edit",
       "width": 390,
       "height": 664,
@@ -51,13 +480,26 @@
             578,
             60,
             40
+          ],
+          "sourceRect": [
+            222.46875,
+            581.203125,
+            52.84375,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
           ]
         }
       ],
-      "sha256": "1669ae04694fb48fa1cb3427e648c4aef0fe5243711fb3769bc221223d43c392"
+      "sha256": "74fda1846b6949bc92dfa7551d1359bfbbe37989c56c9c86f9cd91adc169f39c"
     },
     {
-      "filename": "context-mobile-embed-check-03.png",
+      "filename": "context-mobile-embed-check-09.png",
       "state": "embed-check",
       "width": 390,
       "height": 664,
@@ -69,13 +511,26 @@
             563,
             86,
             40
+          ],
+          "sourceRect": [
+            38,
+            566.203125,
+            79.6875,
+            33
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            34.203125,
+            379,
+            630.203125
           ]
         }
       ],
-      "sha256": "a00d31eea886d1e10ff110134ad179a793319adcecf72d705bf92c0521cf8282"
+      "sha256": "8b9bcb10c6e9793e0df610c7216d00ee39b51e496f49581ee917e12b72fb048a"
     },
     {
-      "filename": "context-mobile-open-new-tab-04.png",
+      "filename": "context-mobile-open-new-tab-10.png",
       "state": "open-new-tab",
       "width": 390,
       "height": 664,
@@ -87,10 +542,31 @@
             119,
             103,
             36
+          ],
+          "sourceRect": [
+            261.21875,
+            122,
+            96.78125,
+            30
+          ],
+          "proof": "interactive-control",
+          "clipRect": [
+            11,
+            102,
+            379,
+            653
           ]
         }
       ],
-      "sha256": "fd4d9ee1880692305c4d7321772a10707eed78b56e399756943b1b5963035f65"
+      "sha256": "6a4da9418330e5eae82c9fb5246a1f40056529a705e6926822b66c58db492f42"
+    }
+  ],
+  "captureArtifacts": [
+    {
+      "run": 52125837368,
+      "artifact": 17983346009,
+      "sha256": "c4c0ab45399964d52f3f7f4a3f0f8d85cf358dc2352224ebf2ee7c1502ff1a22",
+      "states": "all"
     }
   ]
 }

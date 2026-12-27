@@ -46,9 +46,12 @@ try{
  await page.goto(base+'/app/');
  assert.equal(await page.locator('#appTitle').innerText(),'緊急應變資訊整合系統');
  await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();
+ const appendix=contextualCapture(page,site,mobile?'mobile':'desktop');
+ await appendix.group('main-start',[['合成分頁',page.getByRole('tab',{name:'合成分頁',exact:true})],['設定',page.locator('#openSettingsBtn')]]);
  await image(page,'01-synthetic-tab.png');
  await page.locator('#openSettingsBtn').click();
  await page.locator('#settingsModal').waitFor({state:'visible'});
+ await appendix.group('main-settings',[[mobile?'頁面標題':'頁面標題輸入處',page.locator('#titleInput')],[mobile?'分頁名稱':'分頁名稱輸入處',page.getByPlaceholder('分頁名稱').first()],[mobile?'來源':'來源輸入處',page.getByPlaceholder(/來源：/).first()],['上傳 HTML',page.getByRole('button',{name:'上傳 HTML',exact:true}).first()],['匯出設定',page.locator('#exportSettingsBtn')],['匯入設定',page.locator('#importSettingsBtn')],['新增分頁',page.locator('#addTabBtn')],['儲存套用',page.locator('#saveSettingsBtn')]]);
  await image(page,'02-settings.png');
  if(mobile){await page.locator('#saveSettingsBtn').scrollIntoViewIfNeeded();await image(page,'02b-settings-actions.png');}
  await page.locator('#importSettingsInput').setInputFiles({name:'synthetic-settings.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'f20_emergency_hub_config',config:{...legacy,title:'合成設定',tabs:[{...legacy.tabs[0],name:'合成新分頁'}]}}))});
@@ -60,12 +63,13 @@ try{
  await page.reload();
  await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();
  assert.equal(await page.locator('#appTitle').innerText(),'合成設定');
+ await page.locator('#saveStatus').getByText(/本機設定已載入/).waitFor();
+ await appendix.group('main-readback',[['合成設定標題',page.locator('#appTitle')],['合成新分頁',page.getByRole('tab',{name:'合成新分頁',exact:true})],['本機設定已載入',page.locator('#saveStatus'),'f20-persistent-readback']]);
  await image(page,'03-saved-readback.png');
  await page.locator('#openSettingsBtn').click();
  const downloaded=page.waitForEvent('download');await page.locator('#exportSettingsBtn').click();const d=await downloaded;
  assert.match(d.suggestedFilename(),/\.json$/);
  // Appendix follows a complete configuration and backup, using only our invented tabs.
- const appendix=contextualCapture(page,site,mobile?'mobile':'desktop');
  const first=page.locator('.tab-editor-item').first();
  await appendix.group('tab-edit',[['刪除',first.getByRole('button',{name:'刪除',exact:true})],['清除上傳',first.getByRole('button',{name:'清除上傳',exact:true})],['取消',page.locator('#cancelSettingsBtn')],['還原預設',page.locator('#resetDefaultsBtn')]]);
  await first.getByRole('button',{name:'清除上傳',exact:true}).click();
