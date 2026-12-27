@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { appendixCapture } from './appendix-capture.mjs';
 import { verifyGuideBrowser } from './guide-browser.mjs';
 import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
@@ -65,6 +66,38 @@ try{
  await page.locator('#openSettingsBtn').click();
  const downloaded=page.waitForEvent('download');await page.locator('#exportSettingsBtn').click();const d=await downloaded;
  assert.match(d.suggestedFilename(),/\.json$/);
+ // Appendix follows a complete configuration and backup, using only our invented tabs.
+ const appendix=appendixCapture(page,site,mobile?'mobile':'desktop');
+ const first=page.locator('.tab-editor-item').first();
+ await appendix.capture('delete-tab','刪除',first.getByRole('button',{name:'刪除',exact:true}));
+ await appendix.capture('clear-upload','清除上傳',first.getByRole('button',{name:'清除上傳',exact:true}));
+ await first.getByRole('button',{name:'清除上傳',exact:true}).click();
+ await appendix.capture('cancel-settings','取消',page.locator('#cancelSettingsBtn'));
+ await page.locator('#cancelSettingsBtn').click();
+ await page.frameLocator('#viewerFrame').getByText('合成介面測試').waitFor();
+ await page.locator('#openSettingsBtn').click();
+ await appendix.capture('restore-default','還原預設',page.locator('#resetDefaultsBtn'));
+ await page.locator('#resetDefaultsBtn').click();
+ await page.locator('#cancelSettingsBtn').click();
+ assert.equal(await page.locator('#appTitle').innerText(),'合成設定');
+ await page.locator('#openSettingsBtn').click();
+ await page.locator('#addTabBtn').click();
+ const second=page.locator('.tab-editor-item').nth(1);
+ await second.getByPlaceholder('分頁名稱').fill('合成網址分頁');
+ await second.getByPlaceholder(/來源：/).fill(base+'/legacy/');
+ await appendix.capture('embed-check','內嵌檢查',second.getByRole('button',{name:'內嵌檢查',exact:true}));
+ await second.getByRole('button',{name:'內嵌檢查',exact:true}).click();
+ await page.locator('#saveSettingsBtn').click();
+ await page.getByRole('tab',{name:'合成網址分頁',exact:true}).click();
+ await appendix.capture('open-new-tab','在新分頁開啟',page.locator('#openExternalBtn'));
+ const popupPromise=page.waitForEvent('popup');await page.locator('#openExternalBtn').click();
+ const popup=await popupPromise;await popup.waitForLoadState();assert.equal(popup.url(),base+'/legacy/');await popup.close();
+ await page.getByRole('tab',{name:'合成新分頁',exact:true}).click();
+ await page.locator('#openSettingsBtn').click();await page.locator('.tab-editor-item').nth(1).getByRole('button',{name:'刪除',exact:true}).click();
+ await page.locator('#saveSettingsBtn').click();
+ await page.getByRole('tab',{name:'合成新分頁',exact:true}).waitFor();assert.equal(await page.getByRole('tab',{name:'合成網址分頁',exact:true}).count(),0);
+ appendix.finish();
+
  assert.deepEqual(egress,[],'unexpected external request');
  assert.deepEqual(browserErrors,[],'uncaught UI script error');
  if(mobile)await verifyResponsiveApp(page,'f20',device);
@@ -80,6 +113,6 @@ try{
  await offlinePage.locator('#openSettingsBtn').waitFor({state:'visible'});
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
- await verifyGuideBrowser(browser,site,mobile,mobileOpts,17);
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,29);
  console.log('Actual isolated browser hosted and single-file synthetic regression PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
