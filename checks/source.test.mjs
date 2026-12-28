@@ -1,3 +1,4 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyContextSource} from './context-source.mjs';
@@ -67,3 +68,7 @@ test('source choice and conditional controls explain the actual configuration pa
  assert.match(sop,/已上傳 HTML 後才會在該分頁的「上傳 HTML」旁出現「清除上傳」/);
  assert.match(sop,/按下圖紅框「內嵌檢查」，閱讀按鈕下方/);
 });
+
+
+// FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
+test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"d12987c78832911e36a62ba3c7c82b3b3527a0ce2a9ed924d1ac36802d7d50e4","index.single.html":"d12987c78832911e36a62ba3c7c82b3b3527a0ce2a9ed924d1ac36802d7d50e4"},spec={"180":{"path":"fabhub-icon-180.png","sha":"648b095ebaeff6476a27fc1ccfd5561cdcaccaa8bfdd34bfe0dffe1e1e493948","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"5d84a5b3ea0b2c9bbf544bdfbe8674ceef3d7c9c81d083da4a7cf93926f990fb","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"f941e88e45d69c868a0ebd6d1440fdea3d60bed64d3854d88ec2eb7f16a82bb4","purpose":"any maskable"}},expectedIdentity={"name":"緊急應變資訊整合系統","short_name":"緊急應變","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
