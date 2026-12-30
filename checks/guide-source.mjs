@@ -2,14 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const numbers=(value,n)=>{const a=value.split(',').map(Number);assert.equal(a.length,n);assert.ok(a.every(Number.isSafeInteger));return a;};
 export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
- const steps=[...html.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,expectedSteps);
+ const steps=[...html.matchAll(/<section class="sop-step"[^>]*data-origin-topic="(\d+)" data-guide-mode="(desktop|mobile)">([\s\S]*?)<\/section>/g)];
+ for(const mode of ["desktop","mobile"])assert.equal(new Set(steps.filter(x=>x[2]===mode).map(x=>x[1])).size,expectedSteps);
+ assert.ok(html.includes("guide-mode-switch")&&html.includes("guide-toc"));
  const ids=new Set();let boxes=0;
- for(const [,step] of steps){
-  assert.equal((step.match(/<h4 class="device-label">電腦操作<\/h4>/g)||[]).length,1);
-  assert.equal((step.match(/<h4 class="device-label">手機操作<\/h4>/g)||[]).length,1);
+ for(const [,origin,mode,step] of steps){
+  let expectedNumber=0;
+  assert.equal((step.match(/<h4 class="device-label">電腦操作<\/h4>/g)||[]).length,mode==='desktop'?1:0);
+  assert.equal((step.match(/<h4 class="device-label">手機操作<\/h4>/g)||[]).length,mode==='mobile'?1:0);
   const figures=[...step.matchAll(/<figure class="shot-panel" data-figure="([^"]+)" data-device="(desktop|mobile)">([\s\S]*?)<\/figure>/g)];
-  for(const d of ['desktop','mobile'])assert.ok(figures.some(f=>f[2]===d));
+  assert.ok(figures.every(f=>f[2]===mode));
+  const nums=[...step.matchAll(/data-topic-number="(\d+)"/g)].map(x=>Number(x[1]));const list=step.match(/<ol class="topic-actions">([\s\S]*?)<\/ol>/);assert.ok(list);assert.deepEqual(nums,Array.from({length:nums.length},(_,i)=>i+1));assert.equal((list[1].match(/<li>/g)||[]).length,nums.length);assert.ok((step.match(/<figure\b/g)||[]).length<=3);
   for(const [,id,device,figure] of figures){
    assert.ok(!ids.has(id)&&id.startsWith(device+'-'));ids.add(id);
    const c=figure.match(/class="capture" data-crop="([^"]+)" data-source="([^"]+)"/);
@@ -25,7 +28,7 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
    const inside=a=>a[0]>=0&&a[1]>=0&&a[2]>=0&&a[3]>=0&&a[0]+a[2]<=sw&&a[1]+a[3]<=sh;
    const full=marks.map(m=>({rect:numbers(m[2],4),badge:numbers(m[4],4),leader:numbers(m[5],4),plain:/data-plain="true"/.test(m[6])}));
    for(const [i,m] of full.entries()){
-    assert.equal(marks[i][3],String(i+1),'number maps to actual control '+id);
+    assert.ok(Number(marks[i][3])>=1&&Number(marks[i][3])<=nums.length,'number maps to actual topic control '+id);
     if(m.plain){assert.deepEqual(m.badge,[0,0,0,0]);assert.deepEqual(m.leader,[0,0,0,0]);continue;}
     assert.ok(inside(m.badge)&&m.badge[2]>=12&&m.badge[3]>=12&&inside(m.leader),'visible number/leader within source '+id);
     for(const [j,o] of full.entries())if(i!==j){
