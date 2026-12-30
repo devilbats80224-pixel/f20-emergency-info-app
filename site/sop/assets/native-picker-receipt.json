@@ -1,0 +1,227 @@
+{
+  "schema": "actual-native-public-source-picker-v1",
+  "app": "f20",
+  "commit": "8b029e276d770038a78dc98474440bbfd87609ed",
+  "runtimeSHA": "57c43c6ac2e227603b2a57beae8e49fc4906d715d55cc080cb97f7e9ff93fb4b",
+  "publicSourceSHA": "d92c8f206a153793821f9853291bf2c2983ce2ca6bd2426c7d4ce987368a3ab6",
+  "productionWrites": false,
+  "privateFilesRead": false,
+  "actualNativeChooser": true,
+  "captures": [
+    {
+      "name": "upload-html-native.png",
+      "sha256": "c91074e08ab79a2f1a56db9c9e55da07bc8fa4e8ecde507655f489a760bc080c",
+      "bytes": 81972,
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "controls": [
+        {
+          "x": 189,
+          "y": 122,
+          "width": 999,
+          "height": 32
+        },
+        {
+          "x": 1108,
+          "y": 841,
+          "width": 90,
+          "height": 47
+        }
+      ],
+      "nativeOS": true,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=84\nY=82\nWIDTH=1124\nHEIGHT=822\nSCREEN=0"
+    },
+    {
+      "name": "upload-html-result.png",
+      "sha256": "fcdc5fbb14e2f12e32eff3b367270eb84209b6cb7082fa86773dddc263bdf60a",
+      "bytes": 132295,
+      "dimensions": [
+        1280,
+        844
+      ],
+      "controls": [
+        {
+          "x": 240,
+          "y": 413.09375,
+          "width": 194.015625,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "name": "import-settings-native.png",
+      "sha256": "e8cba2d974d13096baec1e4a4fcd2a3fbe84470c5f9bb8c6964c260d0a8b8f29",
+      "bytes": 86867,
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "controls": [
+        {
+          "x": 189,
+          "y": 122,
+          "width": 999,
+          "height": 32
+        },
+        {
+          "x": 1108,
+          "y": 841,
+          "width": 90,
+          "height": 47
+        }
+      ],
+      "nativeOS": true,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6292306\nX=84\nY=82\nWIDTH=1124\nHEIGHT=822\nSCREEN=0"
+    },
+    {
+      "name": "import-settings-result.png",
+      "sha256": "1413a27fd9eb5cab542d36e3f18a6179325a6bdd414f71cef9af554fa0b9886f",
+      "bytes": 133129,
+      "dimensions": [
+        1280,
+        844
+      ],
+      "controls": [
+        {
+          "x": 724,
+          "y": 750.984375,
+          "width": 82,
+          "height": 34
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "runId": 52692445448,
+    "artifactId": 18216137482,
+    "sha256": "2503d4f9e2d027f0c4fa355b81db7e24c4e9f1893b0f28665fad5e906004c9f7"
+  },
+  "publicPresentation": [
+    {
+      "name": "actual-picker-upload-html-native.png",
+      "sourceName": "upload-html-native.png",
+      "sha256": "c91074e08ab79a2f1a56db9c9e55da07bc8fa4e8ecde507655f489a760bc080c",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "labels": [
+        {
+          "text": "1. 選擇 HTML 檔",
+          "rect": [
+            302,
+            68,
+            898,
+            34
+          ],
+          "position": [
+            600,
+            104
+          ]
+        },
+        {
+          "text": "2. 點開啟",
+          "rect": [
+            1115,
+            844,
+            85,
+            34
+          ],
+          "position": [
+            1105,
+            884
+          ]
+        }
+      ]
+    },
+    {
+      "name": "actual-picker-upload-html-result.png",
+      "sourceName": "upload-html-result.png",
+      "sha256": "fcdc5fbb14e2f12e32eff3b367270eb84209b6cb7082fa86773dddc263bdf60a",
+      "dimensions": [
+        1280,
+        844
+      ],
+      "labels": [
+        {
+          "text": "3. 核對檔名",
+          "rect": [
+            240,
+            413.09375,
+            194.015625,
+            17
+          ],
+          "position": [
+            441,
+            413
+          ]
+        }
+      ]
+    },
+    {
+      "name": "actual-picker-import-settings-native.png",
+      "sourceName": "import-settings-native.png",
+      "sha256": "e8cba2d974d13096baec1e4a4fcd2a3fbe84470c5f9bb8c6964c260d0a8b8f29",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "labels": [
+        {
+          "text": "1. 選擇設定檔",
+          "rect": [
+            302,
+            68,
+            898,
+            34
+          ],
+          "position": [
+            600,
+            104
+          ]
+        },
+        {
+          "text": "2. 點開啟",
+          "rect": [
+            1115,
+            844,
+            85,
+            34
+          ],
+          "position": [
+            1105,
+            884
+          ]
+        }
+      ]
+    },
+    {
+      "name": "actual-picker-import-settings-result.png",
+      "sourceName": "import-settings-result.png",
+      "sha256": "1413a27fd9eb5cab542d36e3f18a6179325a6bdd414f71cef9af554fa0b9886f",
+      "dimensions": [
+        1280,
+        844
+      ],
+      "labels": [
+        {
+          "text": "3. 儲存套用",
+          "rect": [
+            724,
+            750.984375,
+            82,
+            34
+          ],
+          "position": [
+            818,
+            750
+          ]
+        }
+      ]
+    }
+  ]
+}

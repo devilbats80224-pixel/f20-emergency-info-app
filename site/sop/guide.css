@@ -110,3 +110,17 @@
 .context-leader-mobile-02-03-2{left:83.33333333%;top:83.58433735%;width:5.89743590%;transform:rotate(90.0000deg)}
 .context-leader-desktop-03-01-1{left:10.86363636%;top:90.44444444%;width:2.09090909%;transform:rotate(-90.0000deg)}
 .context-leader-desktop-03-01-2{left:20.45454545%;top:87.83333333%;width:1.36363636%;transform:rotate(180.0000deg)}
+
+.native-picker-shot{margin:1rem 0;break-inside:avoid}.native-picker-capture{position:relative;container-type:inline-size;width:100%;overflow:hidden}.native-picker-capture img{width:100%;height:auto;display:block}.native-picker-box{position:absolute;box-sizing:border-box;border:.14cqw solid #ed0020;pointer-events:none}.native-picker-label{position:absolute;padding:.08cqw .20cqw;line-height:1.05;color:#b00000;background:#fff;border:.05cqw solid #b00000;font-weight:700;white-space:nowrap;pointer-events:none}
+.native-upload-html-native-1-box{left:20.97222222%;top:6.80000000%;width:62.36111111%;height:3.40000000%}
+.native-upload-html-native-1-label{left:41.66666667%;top:10.40000000%;font-size:1.11111111cqw}
+.native-upload-html-native-2-box{left:77.43055556%;top:84.40000000%;width:5.90277778%;height:3.40000000%}
+.native-upload-html-native-2-label{left:76.73611111%;top:88.40000000%;font-size:1.11111111cqw}
+.native-upload-html-result-1-box{left:18.75000000%;top:48.94475711%;width:15.15747070%;height:2.01421801%}
+.native-upload-html-result-1-label{left:34.45312500%;top:48.93364929%;font-size:1.25000000cqw}
+.native-import-settings-native-1-box{left:20.97222222%;top:6.80000000%;width:62.36111111%;height:3.40000000%}
+.native-import-settings-native-1-label{left:41.66666667%;top:10.40000000%;font-size:1.11111111cqw}
+.native-import-settings-native-2-box{left:77.43055556%;top:84.40000000%;width:5.90277778%;height:3.40000000%}
+.native-import-settings-native-2-label{left:76.73611111%;top:88.40000000%;font-size:1.11111111cqw}
+.native-import-settings-result-1-box{left:56.56250000%;top:88.97919135%;width:6.40625000%;height:4.02843602%}
+.native-import-settings-result-1-label{left:63.90625000%;top:88.86255924%;font-size:1.25000000cqw}
