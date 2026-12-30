@@ -94,6 +94,7 @@ try{
  await page.locator('#saveStatus').getByText(/本機設定已載入/).waitFor();
  const afterReload=await Promise.race([persistenceWitness(),new Promise(resolve=>setTimeout(()=>resolve({diagnosticTimeout:true}),3000))]);
  assert.deepEqual([afterReload.meta,afterReload.stored,afterReload.srcdoc,afterReload.loaded,afterReload.visibleText],[true,true,true,true,true],'exact post-reload metadata, IndexedDB and iframe source admission');
+ assert.equal(afterReload.iframeBlank,false,'hydrated source must not retain competing explicit about:blank navigation');
  assert.equal(await page.locator('#saveStatus').isVisible(),true,'persistent readback outside modal');
  await image(page,'03-saved-readback.png');
  await page.locator('#openSettingsBtn').click();
