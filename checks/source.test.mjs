@@ -45,7 +45,7 @@ test('exact paired primary capture provenance, original workflow controls and al
   }
  }
  assert.equal(new Set(allFiles).size,allFiles.length,'unique genuine screenshot source per state');
- assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),allFiles.sort(),'no obsolete duplicate SOP screenshot assets retained');
+ assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),[...allFiles,...["actual-picker-upload-html-native.png", "actual-picker-upload-html-result.png", "actual-picker-import-settings-native.png", "actual-picker-import-settings-result.png"]].sort(),'no obsolete duplicate SOP screenshot assets retained');
 });
 
 
@@ -72,3 +72,38 @@ test('source choice and conditional controls explain the actual configuration pa
 
 // FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
 test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"d12987c78832911e36a62ba3c7c82b3b3527a0ce2a9ed924d1ac36802d7d50e4","index.single.html":"d12987c78832911e36a62ba3c7c82b3b3527a0ce2a9ed924d1ac36802d7d50e4"},spec={"180":{"path":"fabhub-icon-180.png","sha":"648b095ebaeff6476a27fc1ccfd5561cdcaccaa8bfdd34bfe0dffe1e1e493948","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"5d84a5b3ea0b2c9bbf544bdfbe8674ceef3d7c9c81d083da4a7cf93926f990fb","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"f941e88e45d69c868a0ebd6d1440fdea3d60bed64d3854d88ec2eb7f16a82bb4","purpose":"any maskable"}},expectedIdentity={"name":"緊急應變資訊整合系統","short_name":"緊急應變","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});
+
+test('each screenshot has its own numbered red instruction at each exact control',()=>{
+ const guide=read('sop/index.html'),css=read('sop/guide.css');
+ const receipt=JSON.parse(readFileSync(new URL('./action-annotation-receipt.json',import.meta.url),'utf8'));
+ const sources=['desktop','mobile'].flatMap(d=>JSON.parse(read('sop/assets/context-'+d+'.json')).records);
+ for(const record of sources){
+  const figure=[...guide.matchAll(/<figure class="shot-panel"[\s\S]*?<\/figure>/g)].map(m=>m[0]).find(f=>f.includes('assets/'+record.filename));
+  assert.ok(figure,record.filename);
+  const labels=[...figure.matchAll(/<span class="context-action ([^"]+)">(.*?)<\/span>/g)];
+  assert.equal(labels.length,record.marks.length,record.filename+' local action count');
+  assert.match(figure,/<p class="context-action-note">[^<]+<\/p>\s*<\/figure>/);
+  for(const [i,mark] of record.marks.entries()){
+   const z=receipt.find(r=>r.file===record.filename&&r.number===i+1);assert.ok(z,record.filename);
+   assert.ok(labels[i][2].startsWith((i+1)+'. '),labels[i][2]);assert.match(labels[i][2],/[\u3400-\u9fff]/);
+   assert.ok(css.includes('.'+labels[i][1]+'{'));
+   const [x,y,w,h]=mark.rect,[a,b,c,d]=z.pixels;
+   const gap=Math.max(0,x-a-c,a-x-w)+Math.max(0,y-b-d,b-y-h);
+   if(gap>9){const cl=labels[i][1].replace('context-callout','context-leader');assert.ok(figure.includes(cl)&&css.includes('.'+cl+'{'),record.filename+' label not directly connected to control');}
+  }
+ }
+});
+
+test('real native dialog and selected-file result each have pinned screenshots and directly adjacent red labels',()=>{
+ const guide=read('sop/index.html'),css=read('sop/guide.css'),receipt=JSON.parse(read('sop/assets/native-picker-receipt.json'));
+ assert.equal(receipt.actualNativeChooser,true);assert.equal(receipt.productionWrites,false);assert.equal(receipt.privateFilesRead,false);
+ assert.equal(receipt.publicPresentation.length,4);
+ for(const q of receipt.publicPresentation){
+  const bytes=readFileSync(new URL('sop/assets/'+q.name,root));assert.equal(createHash('sha256').update(bytes).digest('hex'),q.sha256);
+  assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],q.dimensions);
+  const figure=[...guide.matchAll(/<figure class="native-picker-shot">[\s\S]*?<\/figure>/g)].map(x=>x[0]).find(x=>x.includes('assets/'+q.name));assert.ok(figure,q.name);
+  assert.equal((figure.match(/class="native-picker-label /g)||[]).length,q.labels.length);
+  for(const [i,l] of q.labels.entries()){assert.ok(figure.includes(l.text));const [x,y,w,h]=l.rect,[a,b]=l.position;assert.ok(x>=0&&y>=0&&x+w<=q.dimensions[0]+1&&y+h<=q.dimensions[1]+1);assert.ok(Math.max(0,x-a,a-x-w)+Math.max(0,y-b,b-y-h)<80,q.name+' detached label');}
+  assert.match(figure,/<p class="context-action-note">[^<]+<\/p>/);
+ }
+});
