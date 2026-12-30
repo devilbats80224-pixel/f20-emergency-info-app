@@ -51,12 +51,13 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
      }
     }
     const overlaps=(a,b)=>a.left<b.right-.01&&a.right>b.left+.01&&a.top<b.bottom-.01&&a.bottom>b.top+.01;
-    for(const f of [...figures,...document.querySelectorAll('.native-picker-shot')]){
-     const native=f.classList.contains('native-picker-shot'),im=f.querySelector('img').getBoundingClientRect(),labels=[...f.querySelectorAll(native?'.native-picker-label':'.context-action')],marks=[...f.querySelectorAll(native?'.native-picker-box':'.red-box')];
+    for(const f of [...figures,...document.querySelectorAll('.native-picker-shot,.embed-result-shot')]){
+     const native=f.matches('.native-picker-shot,.embed-result-shot'),im=f.querySelector('img').getBoundingClientRect(),labels=[...f.querySelectorAll(native?'.native-picker-label':'.context-action')],marks=[...f.querySelectorAll(native?'.native-picker-box':'.red-box')];
      if(labels.length!==marks.length||!f.querySelector('.context-action-note'))mistakes.push('missing per-control action '+f.querySelector('img').getAttribute('src'));
      labels.forEach((l,i)=>{const t=l.getBoundingClientRect();if(t.left<im.left-.5||t.right>im.right+.5||t.top<im.top-.5||t.bottom>im.bottom+.5||marks.some((m,j)=>(native||i!==j)&&overlaps(t,m.getBoundingClientRect()))||labels.some((a,j)=>j!==i&&overlaps(t,a.getBoundingClientRect())))mistakes.push('overlapping local action '+l.textContent);});
     }
     if(document.querySelectorAll('.native-picker-shot').length!==4)mistakes.push('genuine file selection sequence missing');
+    const resultShots=[...document.querySelectorAll('.embed-result-shot')];if(resultShots.length!==2)mistakes.push('local embed-check result missing');for(const f of resultShots){const im=f.querySelector('img'),box=f.querySelector('.embed-result-box'),label=f.querySelector('.embed-result-label'),a=im.getBoundingClientRect(),b=box.getBoundingClientRect(),l=label.getBoundingClientRect(),[x,y,w,h]=rect(box.dataset.resultRect),scale=a.width/im.naturalWidth;if(!near(b.left,a.left+x*scale)||!near(b.top,a.top+y*scale)||!near(b.width,w*scale)||!near(b.height,h*scale)||overlaps(b,l)||Math.max(b.left-l.right,l.left-b.right,b.top-l.bottom,l.top-b.bottom,0)>40)mistakes.push('embed-check exact result box/adjacent action');}
     return {count:figures.length,boxes,mistakes,ids:figures.map(f=>f.dataset.figure)};
    });
    assert.equal(result.count,expectedFigures);assert.ok(result.boxes>=result.count);

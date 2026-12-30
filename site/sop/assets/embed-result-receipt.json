@@ -1,0 +1,54 @@
+{
+  "schema": "f20-actual-local-checklist-result-v1",
+  "appSHA": "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27",
+  "officialSourceCommit": "17b7fec92848cddb5f302d989693e69ff539a239",
+  "meaning": "Actual local checklist, not remote availability check. Mobile-sized Chromium emulation, no physical phone or external access.",
+  "captures": [
+    {
+      "device": "desktop",
+      "engine": "159.0.8154.113",
+      "name": "actual-embed-result-desktop.png",
+      "sha256": "4f2f8691807615cc85f85b874d492205c9fd7f818b16a15d3b3e2a7def82aeb4",
+      "dimensions": [
+        1100,
+        900
+      ],
+      "resultRect": [
+        46,
+        395,
+        764,
+        33.390625
+      ],
+      "before": "來源已變更，請按「內嵌檢查」重新分析。",
+      "text": "系統沒有找到可自動轉換規則，將直接嘗試原網址。 若仍顯示拒絕連線，多半是目標站的 X-Frame-Options/CSP 所致，前端無法繞過。",
+      "external": 0,
+      "sourceURL": "https://example.com/",
+      "saveApplied": false,
+      "actualClick": true,
+      "privateFilesRead": false
+    },
+    {
+      "device": "mobile",
+      "engine": "159.0.8154.113",
+      "name": "actual-embed-result-mobile.png",
+      "sha256": "161eba6ce23d8f4e9fe1bb49243304c6c0941be68c3fcb3a30b5b389a5e999d0",
+      "dimensions": [
+        390,
+        664
+      ],
+      "resultRect": [
+        38,
+        383.203125,
+        314,
+        68.171875
+      ],
+      "before": "來源已變更，請按「內嵌檢查」重新分析。",
+      "text": "系統沒有找到可自動轉換規則，將直接嘗試原網址。 若仍顯示拒絕連線，多半是目標站的 X-Frame-Options/CSP 所致，前端無法繞過。",
+      "external": 0,
+      "sourceURL": "https://example.com/",
+      "saveApplied": false,
+      "actualClick": true,
+      "privateFilesRead": false
+    }
+  ]
+}
