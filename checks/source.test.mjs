@@ -107,3 +107,22 @@ test('real native dialog and selected-file result each have pinned screenshots a
   assert.match(figure,/<p class="context-action-note">[^<]+<\/p>/);
  }
 });
+
+test('srcdoc hydration sets exactly one navigation on a fresh detached frame',()=>{
+ for(const html of sources){
+  const block=html.slice(html.indexOf('function renderViewer()'),html.indexOf('function isWebUrl(value)'));
+  assert.match(block,/loadFrameHtml\(buildHtmlSourceDoc\(parsedSource.value\)\)/);
+  assert.match(block,/loadFrameHtml\(activeTab.uploadedHtml\)/);
+  assert.doesNotMatch(block,/viewerFrame\.srcdoc\s*=|viewerFrame\.src\s*=|viewerFrame\.removeAttribute/);
+  const begin=block.indexOf('function replaceViewerFrame('),end=block.indexOf('function clearFrameToBlank()');
+  assert.ok(begin>=0&&end>begin);
+  const source=block.slice(begin,end);
+  const commands=[];const next={removeAttribute:k=>commands.push('remove '+k),setAttribute:(k,v)=>commands.push('set '+k+' '+v)};
+  const previous={cloneNode:deep=>{assert.equal(deep,false);commands.push('clone detached');return next;},replaceWith:node=>{assert.equal(node,next);commands.push('mount once');}};
+  const sandbox={viewerFrame:previous};vm.runInNewContext(source+';replaceViewerFrame("srcdoc","<p>test</p>");',sandbox);
+  assert.deepEqual(commands,['clone detached','remove src','remove srcdoc','set srcdoc <p>test</p>','mount once']);
+  assert.equal(sandbox.viewerFrame,next);
+ }
+});
+
+test("exact fixed runtime and prior screenshot provenance remain pinned",()=>{for(const [name,digest] of [["index.html", "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27"], ["index.single.html", "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27"]]){assert.equal(createHash("sha256").update(readFileSync(new URL(name,root))).digest("hex"),digest);}});

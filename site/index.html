@@ -980,8 +980,7 @@
           if (parsedSource.kind === "html") {
             emptyState.classList.add("hidden");
             hideExternalHint();
-            clearFrameToBlank();
-            viewerFrame.srcdoc = buildHtmlSourceDoc(parsedSource.value);
+            loadFrameHtml(buildHtmlSourceDoc(parsedSource.value));
             return;
           }
         }
@@ -989,8 +988,7 @@
         if (activeTab.uploadedHtml && activeTab.uploadedHtml.trim()) {
           emptyState.classList.add("hidden");
           hideExternalHint();
-          clearFrameToBlank();
-          viewerFrame.srcdoc = activeTab.uploadedHtml;
+          loadFrameHtml(activeTab.uploadedHtml);
           return;
         }
 
@@ -999,15 +997,29 @@
         emptyState.classList.remove("hidden");
       }
 
+      function replaceViewerFrame(sourceAttribute, value) {
+        // Configure one navigation on a detached frame. WebKit can otherwise
+        // complete a pending about:blank navigation after hydrated srcdoc.
+        var nextFrame = viewerFrame.cloneNode(false);
+        nextFrame.removeAttribute("src");
+        nextFrame.removeAttribute("srcdoc");
+        if (sourceAttribute) {
+          nextFrame.setAttribute(sourceAttribute, value);
+        }
+        viewerFrame.replaceWith(nextFrame);
+        viewerFrame = nextFrame;
+      }
+
       function clearFrameToBlank() {
-        viewerFrame.removeAttribute("srcdoc");
-        viewerFrame.src = "about:blank";
+        replaceViewerFrame(null, null);
+      }
+
+      function loadFrameHtml(html) {
+        replaceViewerFrame("srcdoc", html);
       }
 
       function loadFrameUrl(url) {
-        // srcdoc 存在時會優先於 src，必須先移除才不會整個空白
-        viewerFrame.removeAttribute("srcdoc");
-        viewerFrame.src = url;
+        replaceViewerFrame("src", url);
       }
 
       function isWebUrl(value) {
