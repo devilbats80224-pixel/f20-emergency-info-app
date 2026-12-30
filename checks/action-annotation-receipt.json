@@ -1,0 +1,332 @@
+[
+  {
+    "file": "context-desktop-main-start-01.png",
+    "number": 1,
+    "text": "1. 點分頁查看",
+    "pixels": [
+      14,
+      37,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-start-01.png",
+    "number": 2,
+    "text": "2. 點設定",
+    "pixels": [
+      934,
+      29,
+      86,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-main-start-01.png",
+    "number": 1,
+    "text": "1. 點分頁查看",
+    "pixels": [
+      146,
+      42,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-start-01.png",
+    "number": 2,
+    "text": "2. 點設定",
+    "pixels": [
+      305,
+      53,
+      81,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-main-settings-02.png",
+    "number": 1,
+    "text": "1. 填頁面標題",
+    "pixels": [
+      188,
+      138,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-settings-02.png",
+    "number": 2,
+    "text": "2. 填分頁名",
+    "pixels": [
+      100,
+      271,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-source-03.png",
+    "number": 1,
+    "text": "1. 填來源網址",
+    "pixels": [
+      367,
+      313,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-source-03.png",
+    "number": 2,
+    "text": "2. 選HTML檔",
+    "pixels": [
+      92,
+      500,
+      109,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-add-04.png",
+    "number": 1,
+    "text": "1. 新增分頁",
+    "pixels": [
+      123,
+      816,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-add-04.png",
+    "number": 2,
+    "text": "2. 儲存套用",
+    "pixels": [
+      631,
+      777,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-main-settings-02.png",
+    "number": 1,
+    "text": "1. 填頁面標題",
+    "pixels": [
+      174,
+      125,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-settings-02.png",
+    "number": 2,
+    "text": "2. 填分頁名",
+    "pixels": [
+      86,
+      256,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-source-03.png",
+    "number": 1,
+    "text": "1. 填來源網址",
+    "pixels": [
+      137,
+      338,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-source-03.png",
+    "number": 2,
+    "text": "2. 選HTML檔",
+    "pixels": [
+      160,
+      408,
+      102,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-add-04.png",
+    "number": 1,
+    "text": "1. 新增分頁",
+    "pixels": [
+      113,
+      597,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-add-04.png",
+    "number": 2,
+    "text": "2. 儲存套用",
+    "pixels": [
+      284,
+      532,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-main-backup-05.png",
+    "number": 1,
+    "text": "1. 下載設定",
+    "pixels": [
+      119,
+      814,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-backup-05.png",
+    "number": 2,
+    "text": "2. 選設定檔",
+    "pixels": [
+      225,
+      790,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-main-readback-06.png",
+    "number": 1,
+    "text": "1. 核對已載入",
+    "pixels": [
+      794,
+      847,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-main-backup-05.png",
+    "number": 1,
+    "text": "1. 下載設定",
+    "pixels": [
+      110,
+      574,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-backup-05.png",
+    "number": 2,
+    "text": "2. 選設定檔",
+    "pixels": [
+      129,
+      505,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-main-readback-06.png",
+    "number": 1,
+    "text": "1. 核對已載入",
+    "pixels": [
+      95,
+      617,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-tab-edit-07.png",
+    "number": 1,
+    "text": "1. 刪除指定分頁",
+    "pixels": [
+      616,
+      221,
+      134,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-tab-edit-08.png",
+    "number": 1,
+    "text": "1. 取消不存",
+    "pixels": [
+      674,
+      771,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-tab-edit-08.png",
+    "number": 2,
+    "text": "2. 選還原預設",
+    "pixels": [
+      303,
+      748,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-tab-edit-07.png",
+    "number": 1,
+    "text": "1. 刪除指定分頁",
+    "pixels": [
+      167,
+      210,
+      126,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-tab-edit-08.png",
+    "number": 1,
+    "text": "1. 取消不存",
+    "pixels": [
+      120,
+      597,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-tab-edit-08.png",
+    "number": 2,
+    "text": "2. 選還原預設",
+    "pixels": [
+      217,
+      505,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-embed-check-09.png",
+    "number": 1,
+    "text": "1. 檢查能否內嵌",
+    "pixels": [
+      134,
+      277,
+      134,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-embed-check-09.png",
+    "number": 1,
+    "text": "1. 檢查能否內嵌",
+    "pixels": [
+      124,
+      38,
+      126,
+      23
+    ]
+  }
+]
