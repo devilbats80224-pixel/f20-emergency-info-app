@@ -121,6 +121,7 @@ try{
  await second.getByPlaceholder(/來源：/).fill(base+'/legacy/');
  await appendix.capture('embed-check','內嵌檢查',second.getByRole('button',{name:'內嵌檢查',exact:true}));
  await second.getByRole('button',{name:'內嵌檢查',exact:true}).click();
+ await second.locator('.check-result').getByText(/系統沒有找到可自動轉換規則.*X-Frame-Options\/CSP/).waitFor();
  await page.locator('#saveSettingsBtn').click();
  await page.getByRole('tab',{name:'合成網址分頁',exact:true}).click();
  await appendix.capture('open-new-tab','在新分頁開啟',page.locator('#openExternalBtn'));

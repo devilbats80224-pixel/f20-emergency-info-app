@@ -45,7 +45,7 @@ test('exact paired primary capture provenance, original workflow controls and al
   }
  }
  assert.equal(new Set(allFiles).size,allFiles.length,'unique genuine screenshot source per state');
- assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),[...allFiles,...["actual-picker-upload-html-native.png", "actual-picker-upload-html-result.png", "actual-picker-import-settings-native.png", "actual-picker-import-settings-result.png"]].sort(),'no obsolete duplicate SOP screenshot assets retained');
+ assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),[...allFiles,...["actual-picker-upload-html-native.png", "actual-picker-upload-html-result.png", "actual-picker-import-settings-native.png", "actual-picker-import-settings-result.png", "actual-embed-result-desktop.png", "actual-embed-result-mobile.png"]].sort(),'no obsolete duplicate SOP screenshot assets retained');
 });
 
 
@@ -126,3 +126,14 @@ test('srcdoc hydration sets exactly one navigation on a fresh detached frame',()
 });
 
 test("exact fixed runtime and prior screenshot provenance remain pinned",()=>{for(const [name,digest] of [["index.html", "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27"], ["index.single.html", "b0a92291314fa59b9a7f118a204ec59daac623576926534217fcb58238839f27"]]){assert.equal(createHash("sha256").update(readFileSync(new URL(name,root))).digest("hex"),digest);}});
+
+test('actual local embed-check result follows the control on desktop/mobile; report is not a remote reachability proof',()=>{
+ const receipt=JSON.parse(read('sop/assets/embed-result-receipt.json')),guide=read('sop/index.html');
+ assert.equal(receipt.appSHA,createHash('sha256').update(readFileSync(new URL('index.html',root))).digest('hex'));
+ for(const c of receipt.captures){
+  assert.equal(c.external,0);assert.equal(c.actualClick,true);assert.equal(c.saveApplied,false);assert.equal(c.privateFilesRead,false);assert.equal(c.sourceURL,'https://example.com/');assert.notEqual(c.text,c.before);assert.match(c.text,/X-Frame-Options\/CSP/);
+  const b=readFileSync(new URL('sop/assets/'+c.name,root));assert.equal(createHash('sha256').update(b).digest('hex'),c.sha256);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],c.dimensions);
+  const figure=[...guide.matchAll(/<figure class="embed-result-shot"[^>]*>[\s\S]*?<\/figure>/g)].find(f=>f[0].includes(c.name))?.[0];assert.ok(figure,'actual result after click '+c.device);
+  assert.match(figure,/讀取檢查提示/);assert.match(figure,/不是實際連線成功證明/);assert.match(figure,/data-result-rect="/);
+ }
+});
